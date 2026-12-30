@@ -1,0 +1,2 @@
+gugi-umlaut.woff2 ist eine geänderte Fassung der Schrift Gugi:
+Die Buchstaben ä ö ü Ä Ö Ü wurden ergänzt. Sie steht weiter unter der SIL Open Font License 1.1 (siehe LICENSE-Gugi.txt).
