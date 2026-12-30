@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scherbenglück</title>
+<meta name="description" content="Zwei Waschbären kleben eine zerbrochene Marmorvase. Hilf ihnen, die passenden Scherben und den richtigen Kleber zu finden.">
+<meta name="theme-color" content="#bfdfeb">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-phase="title">
+<main id="game">
+  <div id="stage">
+    <canvas id="scene" tabindex="0" role="application" aria-label="Spielraum. Mit den Pfeiltasten eine Scherbe wählen, mit Enter aufheben lassen."></canvas>
+    <h1 id="logo" data-text="Scherbenglück">Scherbenglück</h1>
+    <div id="tools">
+      <button id="btn-sound" class="round" aria-pressed="true" aria-label="Ton"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="waves" d="M16 9q2.5 3 0 6M18.5 6.5q5 5.500 0 11"/><path class="mute" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+      <button id="btn-help" class="round" aria-label="So geht's"><svg viewBox="0 0 24 24"><path d="M8.500 9a3.500 3.500 0 1 1 5 3.200c-1.200.6-1.500 1.200-1.500 2.300M12 18.400v.1"/></svg></button>
+      <button id="btn-restart" class="round" aria-label="Neues Spiel"><svg viewBox="0 0 24 24"><path d="M18.500 9A7 7 0 1 0 19 13M19 4.500V9.500H14"/></svg></button>
+    </div>
+  </div>
+
+  <section id="deck" aria-label="Steuerung">
+    <div id="lcd">
+      <p id="msg" aria-live="polite"></p>
+      <div id="meter" aria-hidden="true"></div>
+    </div>
+    <div class="panel" id="p-title">
+      <button class="gel" data-count="6"><b>6 Scherben</b><small>entspannt</small></button>
+      <button class="gel" data-count="9"><b>9 Scherben</b><small>genau richtig</small></button>
+      <button class="gel" data-count="12"><b>12 Scherben</b><small>knifflig</small></button>
+    </div>
+    <div class="panel" id="p-play">
+      <button class="gel glue" data-glue="sorgsam"><svg viewBox="0 0 80 22"><path d="M3 11l5-6 5 12 5-12 5 12 5-12 5 12 5-12 5 12 5-12 5 12 5-12 5 12 5-12 5 12 4-6"/></svg><b>Sorgsam</b></button>
+      <button class="gel glue" data-glue="vertrauen"><svg viewBox="0 0 80 22"><path d="M3 19C22-2 58-2 77 19"/></svg><b>Vertrauen</b></button>
+      <button class="gel glue" data-glue="kommunikation"><svg viewBox="0 0 80 22"><path d="M3 11c6-13 12-13 18.500 0s12.500 13 18.500 0 12-13 18.500 0 12.500 13 18.500 0"/></svg><b>Kommunikation</b></button>
+      <button class="gel tip" id="btn-tip"><b>Tipp</b></button>
+    </div>
+    <div class="panel" id="p-paint"></div>
+    <div class="panel" id="p-end">
+      <button class="gel" id="btn-again"><b>Noch eine Vase</b></button>
+      <button class="gel" id="btn-save"><b>Bild speichern</b></button>
+    </div>
+  </section>
+</main>
+
+<dialog id="help">
+  <h2>So geht's</h2>
+  <p>Tippe zwei Scherben an, deren Bruchkanten zusammenpassen. Flip und Disco holen sie. Passt es, wählst du den Kleber. Die Form der Kante verrät, welcher hält:</p>
+  <ul>
+    <li class="g1"><svg viewBox="0 0 80 22"><path d="M3 11l5-6 5 12 5-12 5 12 5-12 5 12 5-12 5 12 5-12 5 12 5-12 5 12 5-12 5 12 4-6"/></svg><span><b>Sorgsam</b> für feine Zacken. Da zählt jeder kleine Splitter.</span></li>
+    <li class="g2"><svg viewBox="0 0 80 22"><path d="M3 19C22-2 58-2 77 19"/></svg><span><b>Vertrauen</b> für den großen Bogen. Eine Seite lehnt sich in die andere.</span></li>
+    <li class="g3"><svg viewBox="0 0 80 22"><path d="M3 11c6-13 12-13 18.500 0s12.500 13 18.500 0 12-13 18.500 0 12.500 13 18.500 0"/></svg><span><b>Kommunikation</b> für Wellen. Es geht hin und her.</span></li>
+  </ul>
+  <p>Ist die Vase wieder ganz, suchst du die Farben für den neuen Anstrich aus.</p>
+  <p class="keys">Tastatur: Pfeiltasten und Enter für Scherben, 1 bis 3 für Kleber, T für einen Tipp.</p>
+  <form method="dialog"><button class="gel"><b>Alles klar</b></button></form>
+</dialog>
+<noscript>Für dieses Spiel muss JavaScript eingeschaltet sein.</noscript>
+<script src="js/vase.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/raccoon.js"></script>
+<script src="js/room.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
